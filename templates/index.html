@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🌤 Weather Dashboard</h1>
+
+    <div class="search-bar">
+      <div class="search-input-wrapper">
+        <input type="text" id="city-input" placeholder="Search for cities..." autocomplete="off"/>
+        <div id="suggestions" class="suggestions hidden"></div>
+      </div>
+      <button onclick="searchWeather()">Search</button>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+
+    <div id="favourites-section">
+      <p class="section-label">Favourite Cities</p>
+      <div id="favourites-list">
+        {% if favourites %}
+          {% for fav in favourites %}
+          <div class="fav-chip" id="fav-{{ fav.id }}">
+            <span onclick="searchWeather('{{ fav.name }}', '{{ fav.country }}')">{{ fav.name }}, {{ fav.country }}</span>
+            <button onclick="removeFavourite({{ fav.id }})">✕</button>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="no-favs">No favourites yet — search a city and save it!</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div id="dashboard" class="hidden">
+      <div class="dashboard-grid">
+
+        <!-- Left column -->
+        <div class="dashboard-left">
+
+          <!-- Current weather -->
+          <div class="weather-card">
+            <div class="weather-top">
+              <div class="weather-top-left">
+                <h2 id="city-name"></h2>
+                <p id="weather-description"></p>
+              </div>
+              <div class="weather-top-right">
+                <img id="weather-icon" src="" alt="icon">
+                <span class="big-temp" id="temp"></span>
+              </div>
+            </div>
+            <button id="fav-btn" onclick="addFavourite()">★ Save to Favourites</button>
+          </div>
+
+          <!-- Air conditions -->
+          <div class="air-conditions">
+            <p class="section-label">Air Conditions</p>
+            <div class="air-grid">
+              <div class="air-item">
+                <span class="air-label">🌡 Real Feel</span>
+                <span class="air-value" id="feels-like"></span>
+              </div>
+              <div class="air-item">
+                <span class="air-label">💨 Wind</span>
+                <span class="air-value" id="wind"></span>
+              </div>
+              <div class="air-item">
+                <span class="air-label">💧 Humidity</span>
+                <span class="air-value" id="humidity"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hourly forecast -->
+          <div class="hourly-card">
+            <p class="section-label">Today's Forecast</p>
+            <div class="hourly-strip" id="hourly-strip"></div>
+          </div>
+
+          <!-- Map -->
+          <div class="map-card">
+            <p class="section-label">Map</p>
+            <div id="map"></div>
+          </div>
+
+        </div>
+
+        <!-- Right column: 5-day forecast -->
+        <div class="forecast-card">
+          <p class="section-label">7-Day Forecast</p>
+          <div id="forecast-rows"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

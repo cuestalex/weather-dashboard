@@ -1,0 +1,410 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #0d1117;
+  color: #e2e8f0;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4b5563;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+/* Search */
+.search-bar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.search-input-wrapper {
+  flex: 1;
+  position: relative;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  padding: 0.85rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid #21262d;
+  background: #161b22;
+  color: #f8fafc;
+  font-size: 0.95rem;
+}
+
+.search-input-wrapper input::placeholder {
+  color: #4b5563;
+}
+
+.search-input-wrapper input:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.search-bar button {
+  padding: 0.85rem 1.8rem;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.search-bar button:hover {
+  background: #2563eb;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.suggestion-item {
+  padding: 0.75rem 1.2rem;
+  cursor: pointer;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #21262d;
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.suggestion-item:hover {
+  background: #21262d;
+}
+
+.suggestion-item .state {
+  font-size: 0.8rem;
+  color: #4b5563;
+  margin-left: 0.4rem;
+}
+
+/* Error */
+.error {
+  padding: 0.8rem 1.2rem;
+  background: #1a0a0a;
+  color: #f87171;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  border: 1px solid #450a0a;
+}
+
+/* Favourites */
+#favourites-section {
+  margin-bottom: 2rem;
+}
+
+#favourites-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fav-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 20px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  transition: border-color 0.2s;
+}
+
+.fav-chip:hover {
+  border-color: #3b82f6;
+}
+
+.fav-chip span {
+  cursor: pointer;
+  color: #93c5fd;
+}
+
+.fav-chip button {
+  background: none;
+  border: none;
+  color: #4b5563;
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.fav-chip button:hover {
+  color: #f87171;
+}
+
+.no-favs {
+  color: #4b5563;
+  font-size: 0.85rem;
+}
+
+/* Main layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.dashboard-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Current Weather */
+.weather-card {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.weather-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.weather-top-left h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.weather-top-left p {
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.weather-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.weather-top-right img {
+  width: 72px;
+  height: 72px;
+}
+
+.weather-top-right .big-temp {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.03em;
+}
+
+/* Air Conditions */
+.air-conditions {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.air-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.air-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.air-item .air-label {
+  font-size: 0.8rem;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.air-item .air-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+#fav-btn {
+  margin-top: 1.25rem;
+  padding: 0.5rem 1.2rem;
+  background: transparent;
+  border: 1px solid #21262d;
+  color: #93c5fd;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+#fav-btn:hover {
+  background: #3b82f6;
+  border-color: #3b82f6;
+  color: white;
+}
+
+/* Hourly Forecast */
+.hourly-card {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.hourly-strip {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.hourly-strip::-webkit-scrollbar {
+  height: 4px;
+}
+
+.hourly-strip::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+.hourly-strip::-webkit-scrollbar-thumb {
+  background: #21262d;
+  border-radius: 2px;
+}
+
+.hour-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  background: #0d1117;
+  border: 1px solid #21262d;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  min-width: 80px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.hour-item .hour-time {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.hour-item img {
+  width: 36px;
+  height: 36px;
+}
+
+.hour-item .hour-temp {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+/* 5-Day Forecast (right column) */
+.forecast-card {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 16px;
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.forecast-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #21262d;
+}
+
+.forecast-row:last-child {
+  border-bottom: none;
+}
+
+.forecast-row .fday {
+  font-size: 0.9rem;
+  color: #4b5563;
+  width: 40px;
+}
+
+.forecast-row img {
+  width: 36px;
+  height: 36px;
+}
+
+.forecast-row .fdesc {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  flex: 1;
+  margin-left: 0.5rem;
+}
+
+.forecast-row .ftemp {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+/* Map */
+.map-card {
+  background: #161b22;
+  border: 1px solid #21262d;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+#map {
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hidden { display: none; }
